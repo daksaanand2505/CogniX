@@ -1,12 +1,18 @@
 
 from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field
+from decimal import Decimal
 
 from app.providers.manager import provider_manager
 from app.providers.quickcommerce_provider import (
     QuickCommerceProviderError,
 )
 from app.services.matching import match_listing_to_product
+from app.services.pricing import calculate_price_intelligence
+from app.services.evaluation import evaluate_product
+from app.services.decision import make_purchase_decision
+from app.services.recommendations import generate_recommendation
+from app.services.alternatives import find_alternatives
 
 
 router = APIRouter(
@@ -17,6 +23,7 @@ router = APIRouter(
 
 class ProductSearchRequest(BaseModel):
     query: str = Field(min_length=1, max_length=200)
+    max_budget: Decimal | None = Field(default=None, gt=0)
 
 
 @router.post("/search")
@@ -76,6 +83,30 @@ async def search_products(request: ProductSearchRequest):
         provider_status = await provider_manager.get_status()
         is_live = provider_status.get("is_live", False)
 
+        intelligence = {}
+        for product in products:
+            product_listings = [
+                listing for listing in listings
+                if listing.product_id == product.product_id
+            ]
+            pricing = calculate_price_intelligence(product, product_listings)
+            evaluation = evaluate_product(product, product_listings)
+            decision = make_purchase_decision(
+                pricing, evaluation, max_budget=request.max_budget
+            )
+            recommendation = generate_recommendation(
+                product, pricing, evaluation, decision
+            )
+            intelligence[product.product_id] = {
+                "price_intelligence": pricing,
+                "evaluation": evaluation,
+                "decision": decision,
+                "recommendation": recommendation,
+                "alternatives": find_alternatives(
+                    product, products, listings
+                ),
+            }
+
         return {
             "success": True,
             "query": query,
@@ -99,6 +130,7 @@ async def search_products(request: ProductSearchRequest):
                 for product in products
             ],
             "listings": enriched_listings,
+            "intelligence": intelligence,
         }
 
     except QuickCommerceProviderError as error:
