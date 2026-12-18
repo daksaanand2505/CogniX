@@ -1,0 +1,160 @@
+
+{
+  "data_mode": "sample",
+  "currency": "INR",
+  "notice": "All prices and listings are simulated demonstration data, not live marketplace offers.",
+  "products": [
+    {
+      "product_id": "prod_001",
+      "title": "Samsung Galaxy S24",
+      "brand": "Samsung",
+      "model_number": "SM-S921B",
+      "category": "Smartphones",
+      "variant": "8GB RAM / 128GB",
+      "attributes": {
+        "ram": "8GB",
+        "storage": "128GB",
+        "display": "6.2-inch AMOLED",
+        "processor": "Exynos 2400"
+      },
+      "listings": [
+        {
+          "listing_id": "list_001",
+          "marketplace": "amazon",
+          "title": "Samsung Galaxy S24 5G 8GB RAM 128GB",
+          "product_url": "https://www.amazon.in/",
+          "seller": "Demo Electronics",
+          "price": 54999,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_002",
+          "marketplace": "flipkart",
+          "title": "Samsung Galaxy S24 5G 128GB 8GB RAM",
+          "product_url": "https://www.flipkart.com/",
+          "seller": "Demo Mobiles",
+          "price": 52999,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_003",
+          "marketplace": "tata_cliq",
+          "title": "Samsung Galaxy S24 128GB",
+          "product_url": "https://www.tatacliq.com/",
+          "seller": "Demo Retail",
+          "price": 55999,
+          "availability": "in_stock"
+        }
+      ]
+    },
+    {
+      "product_id": "prod_002",
+      "title": "Apple iPhone 15",
+      "brand": "Apple",
+      "model_number": "A3090",
+      "category": "Smartphones",
+      "variant": "128GB",
+      "attributes": {
+        "storage": "128GB",
+        "display": "6.1-inch Super Retina XDR",
+        "processor": "A16 Bionic"
+      },
+      "listings": [
+        {
+          "listing_id": "list_004",
+          "marketplace": "amazon",
+          "title": "Apple iPhone 15 128GB",
+          "product_url": "https://www.amazon.in/",
+          "seller": "Demo Electronics",
+          "price": 59900,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_005",
+          "marketplace": "flipkart",
+          "title": "Apple iPhone 15 128 GB",
+          "product_url": "https://www.flipkart.com/",
+          "seller": "Demo Mobiles",
+          "price": 57999,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_006",
+          "marketplace": "tata_cliq",
+          "title": "Apple iPhone 15 Smartphone 128GB",
+          "product_url": "https://www.tatacliq.com/",
+          "seller": "Demo Retail",
+          "price": 60900,
+          "availability": "out_of_stock"
+        }
+      ]
+    },
+    {
+      "product_id": "prod_003",
+      "title": "Sony WH-1000XM5",
+      "brand": "Sony",
+      "model_number": "WH1000XM5",
+      "category": "Headphones",
+      "variant": "Black",
+      "attributes": {
+        "type": "Wireless Over-Ear",
+        "noise_cancellation": "Active",
+        "connectivity": "Bluetooth"
+      },
+      "listings": [
+        {
+          "listing_id": "list_007",
+          "marketplace": "amazon",
+          "title": "Sony WH-1000XM5 Wireless Noise Cancelling Headphones",
+          "product_url": "https://www.amazon.in/",
+          "seller": "Demo Audio",
+          "price": 24990,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_008",
+          "marketplace": "flipkart",
+          "title": "Sony WH1000XM5 Bluetooth Headphones Black",
+          "product_url": "https://www.flipkart.com/",
+          "seller": "Demo Gadgets",
+          "price": 23990,
+          "availability": "in_stock"
+        }
+      ]
+    },
+    {
+      "product_id": "prod_004",
+      "title": "Samsung Galaxy S24",
+      "brand": "Samsung",
+      "model_number": "SM-S921B",
+      "category": "Smartphones",
+      "variant": "8GB RAM / 256GB",
+      "attributes": {
+        "ram": "8GB",
+        "storage": "256GB",
+        "display": "6.2-inch AMOLED",
+        "processor": "Exynos 2400"
+      },
+      "listings": [
+        {
+          "listing_id": "list_009",
+          "marketplace": "amazon",
+          "title": "Samsung Galaxy S24 5G 8GB RAM 256GB",
+          "product_url": "https://www.amazon.in/",
+          "seller": "Demo Electronics",
+          "price": 59999,
+          "availability": "in_stock"
+        },
+        {
+          "listing_id": "list_010",
+          "marketplace": "flipkart",
+          "title": "Samsung Galaxy S24 256GB 8GB RAM",
+          "product_url": "https://www.flipkart.com/",
+          "seller": "Demo Mobiles",
+          "price": 58999,
+          "availability": "in_stock"
+        }
+      ]
+    }
+  ]
+}
